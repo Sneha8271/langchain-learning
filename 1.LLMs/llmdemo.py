@@ -1,12 +1,18 @@
-from langchain_openai import OpenAI
+from huggingface_hub import InferenceClient
 from dotenv import load_dotenv
+import os
 
 load_dotenv()
 
-# Initialize model
-llm = OpenAI(model="gpt-3.5-turbo-instruct")
+client = InferenceClient(
+    api_key=os.getenv("HUGGINGFACEHUB_API_TOKEN")
+)
 
-# Generate response
-result = llm.invoke("What is the capital of France?")
+response = client.chat.completions.create(
+    model="HuggingFaceH4/zephyr-7b-beta",
+    messages=[
+        {"role": "user", "content": "Hello"}
+    ]
+)
 
-print(result)
+print(response.choices[0].message.content)
